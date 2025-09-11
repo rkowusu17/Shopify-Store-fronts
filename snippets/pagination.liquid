@@ -1,0 +1,11 @@
+{% if pagination.pages > 0 %} 
+    <nav role="navigation" class="flex justify-center my-5">  
+        {% if pagination.previous %}
+            <a class="border border-gray-600 hover:bg-gray-600 hover:text-white py-1 px-8 rounded-sm font-semibold hover:border-none" href={{pagination.previous.url}}>{{pagination.previous.title}}</a> 
+        {% endif %} 
+        {% if pagination.next %}
+            <a class="border border-gray-600 hover:bg-gray-600 hover:text-white py-1 px-8 rounded-sm font-semibold hover:border-none" href={{pagination.next.url}}>{{pagination.next.title}}</a> 
+        {% endif %}
+    </nav>
+    
+{% endif %}

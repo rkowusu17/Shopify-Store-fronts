@@ -1,0 +1,73 @@
+<div class="py-8 px-4">  
+    {% paginate blog.articles by section.settings.number_of_blog_posts%}
+        <h1 class="text-center text-3xl font-semibold">{{blog.title}}</h1> 
+        <div class="max-w-5xl mx-auto">
+            <div class="grid place-content-center grid-cols-1 md:grid-cols-3 gap-4"> 
+                {% for article in blog.articles %}
+                    <div class="w-full py-6 px-3">  
+                        <div class="bg-white shadow-xl rounded-lg overflow-hidden">
+                            {% if section.settings.show_thumbnail  %}
+                                {% if article.image %}    
+                                    <a href="{{article.url}}"> 
+                                        <img class="w-full h-40 object-cover cursor-pointer" src="{{article.image | image_url: width: 300, height: 100, crop: 'center' }}" 
+                                            alt="{{article.image.alt}}" 
+                                            width="300" 
+                                            height="100" 
+                                        />    
+                                    </a>
+                                {% else %}
+                                    {{ "image" |  placeholder_svg_tag: 'bg-gray-100 w-full h-40 object-cover' }}
+                                {% endif %}
+                            {% endif %}
+                            <div class="p-4">
+                                <h2 class="text-lg font-medium my-4">{{article.title}}</h2> 
+                                {% if article.excerpt.size > 0 %}
+                                    <p>{{article.excerpt |  strip_html |  truncatewords: 15}}</p>
+                                {% else %}
+                                    <p>{{article.content |  strip_html |  truncatewords: 15}}</p>
+                                {% endif %} 
+                                <a class="block my-2 font-medium text-blue-600 cursor-pointer hover:text-blue-800" href="{{article.url}}">{{section.settings.blog_read_more}}</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto">
+            {% render 'pagination' pagination: paginate%}
+        </div>
+    {% endpaginate %}  
+</div>
+
+
+
+{% schema %}
+    {
+        "name": "Blog" , 
+        "settings": [ 
+            { 
+                "type": "range" , 
+                "id":"number_of_blog_posts" ,  
+                "step": 1, 
+                "min": 1, 
+                "max" : 6, 
+                "label": "Number of blog posts to show" , 
+                "default" : 3
+            } , 
+            {
+                "type": "checkbox" , 
+                "id" : "show_thumbnail" ,
+                "label": "Tick to show thumbnail" , 
+                "default" : true 
+            } , 
+            {
+                "type": "text" , 
+                "id": "blog_read_more", 
+                "label": "Read more label" ,
+                "default" : "Read more"
+            }
+        ]
+
+    }
+{% endschema %}
